@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk · SIPEDES DEIYAI</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <main class="login">
+    <section class="card">
+      <img id="logo" src="assets/logo.png" alt="Logo">
+      <h2 id="nama">SIPEDES DEIYAI</h2>
+      <p class="sub">Sistem Informasi Pendataan Desa Kabupaten Deiyai</p>
+      <form class="form" id="f">
+        <label class="penuh">Username<input name="u" required autocomplete="username"></label>
+        <label class="penuh">Kata sandi<input name="p" type="password" required autocomplete="current-password"></label>
+        <p class="galat penuh" id="galat"></p>
+        <button class="btn penuh">Masuk</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/wilayah.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    (function () {
+      if (Store.user()) return location.replace("dashboard.html");
+      const s = Store.db.settings, f = document.getElementById("f");
+      document.body.classList.toggle("putih", s.latar === "putih");
+      if (s.logo) document.getElementById("logo").src = s.logo;
+      document.getElementById("nama").textContent = s.nama;
+      f.onsubmit = e => {
+        e.preventDefault();
+        if (Store.login(f.u.value.trim(), f.p.value)) { Store.save(); location.href = "dashboard.html"; }
+        else document.getElementById("galat").textContent = "Username/kata sandi salah atau akun nonaktif.";
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+:root { --navy:#0b1f44; --biru:#1d5fd1; --cyan:#22d3ee; --teks:#13213a; --abu:#64748b; --garis:#dbe5f3; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+/* Latar body: grid biru di atas gelap, sesuai gambar referensi */
+body {
+  font-family: "Segoe UI", system-ui, Roboto, sans-serif; color: var(--teks); min-height: 100vh;
+  background-color: #070d14;
+  background-image:
+    linear-gradient(rgba(56,189,248,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-attachment: fixed;
+}
+body.putih { background-color: #f4f8fd; background-image: none; }
+
+/* Bingkai sudut */
+.hud i { position: fixed; width: 42px; height: 42px; border: 2px solid var(--cyan); opacity: .65; pointer-events: none; z-index: 40; }
+.hud i:nth-child(1) { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.hud i:nth-child(2) { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.hud i:nth-child(3) { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+.hud i:nth-child(4) { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+a { color: var(--biru); }
+img { max-width: 100%; }
+
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login .card { width: min(400px, 100%); text-align: center; }
+.login img { width: 84px; height: 84px; object-fit: contain; }
